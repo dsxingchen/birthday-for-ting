@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0a0f24">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%97%3C/text%3E%3C/svg%3E">
+  <title>致婷 · 生日快乐</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <button id="music-toggle" class="music-toggle" type="button" aria-label="播放背景音乐" aria-pressed="false">
+    <span class="music-icon" aria-hidden="true">♪</span>
+    <span class="music-text">音乐</span>
+  </button>
+
+  <main>
+    <!-- ===== 开场 ===== -->
+    <section class="hero" id="hero">
+      <p class="hero-kicker">致 <span id="hero-name">婷</span></p>
+      <h1 class="hero-title">生日快乐</h1>
+      <p class="hero-sub" id="hero-sub"></p>
+      <div class="hero-days">
+        <span class="hero-days-label">从 <span id="since-date">2022.01.01</span> 起</span>
+        <span class="hero-days-count">第 <b id="days-count">0</b> 天</span>
+      </div>
+      <button id="start-btn" class="start-btn" type="button">
+        <span class="start-btn-note" aria-hidden="true">♪</span>
+        <span id="start-btn-text">开始这趟回忆之旅</span>
+      </button>
+      <p class="hero-tip">建议打开声音，慢慢看</p>
+      <div class="scroll-cue" aria-hidden="true"><span></span></div>
+    </section>
+
+    <!-- ===== 这一年的足迹 ===== -->
+    <section class="journey" id="journey">
+      <header class="section-head">
+        <p class="eyebrow">OUR YEAR</p>
+        <h2>今年，我们一起走过的地方</h2>
+        <p class="section-sub">每一站，都有一句想对你说的话</p>
+      </header>
+      <div class="journey-track" id="journey-track"></div>
+    </section>
+
+    <!-- ===== 最后的祝福 ===== -->
+    <section class="finale" id="finale">
+      <canvas id="fireworks" aria-hidden="true"></canvas>
+      <div class="finale-inner">
+        <p class="eyebrow">FOR YOU</p>
+        <p class="finale-wish" id="finale-wish"></p>
+
+        <div class="polaroid" id="polaroid">
+          <span class="polaroid-tape" aria-hidden="true"></span>
+          <div class="photo-frame">
+            <img id="photo" alt="我们的照片" hidden>
+            <div class="photo-fallback" id="photo-fallback" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="46" height="46">
+                <path d="M24 40 C10 30 6 22 6 16.5 C6 10.5 11 7 15.5 7 C19 7 22 9 24 12 C26 9 29 7 32.5 7 C37 7 42 10.5 42 16.5 C42 22 38 30 24 40 Z" fill="#ffb3c7"/>
+              </svg>
+              <span id="photo-fallback-text">这里会浮现我们的照片</span>
+            </div>
+          </div>
+          <p class="polaroid-caption" id="photo-caption"></p>
+        </div>
+
+        <div class="cake-stage" id="cake-stage">
+          <div class="cake" id="cake" role="button" tabindex="0" aria-label="点击蜡烛许愿">
+            <svg viewBox="0 0 260 250" class="cake-svg" aria-hidden="true">
+              <ellipse cx="130" cy="226" rx="104" ry="13" fill="rgba(0,0,0,.28)"/>
+              <ellipse cx="130" cy="206" rx="102" ry="16" fill="#e9e1ff"/>
+              <ellipse cx="130" cy="202" rx="88" ry="12" fill="#faf6ff"/>
+
+              <!-- 下层 -->
+              <rect x="58" y="150" width="144" height="52" rx="14" fill="#ffd6e2"/>
+              <g fill="#fff8f0">
+                <rect x="58" y="150" width="144" height="20" rx="10"/>
+                <circle cx="70" cy="168" r="9"/><circle cx="90" cy="168" r="9"/><circle cx="110" cy="168" r="9"/>
+                <circle cx="130" cy="168" r="9"/><circle cx="150" cy="168" r="9"/><circle cx="170" cy="168" r="9"/><circle cx="190" cy="168" r="9"/>
+              </g>
+              <g fill="#ff9fb6">
+                <circle cx="76" cy="190" r="3.4"/><circle cx="98" cy="194" r="3.4"/><circle cx="130" cy="190" r="3.4"/>
+                <circle cx="162" cy="194" r="3.4"/><circle cx="184" cy="190" r="3.4"/>
+              </g>
+              <g fill="#ffe08a">
+                <circle cx="88" cy="186" r="2"/><circle cx="118" cy="194" r="2"/><circle cx="144" cy="186" r="2"/><circle cx="172" cy="192" r="2"/>
+              </g>
+
+              <!-- 上层 -->
+              <rect x="78" y="106" width="104" height="50" rx="12" fill="#d9c2ff"/>
+              <g fill="#fff8f0">
+                <rect x="78" y="106" width="104" height="18" rx="9"/>
+                <circle cx="90" cy="122" r="8"/><circle cx="110" cy="122" r="8"/><circle cx="130" cy="122" r="8"/>
+                <circle cx="150" cy="122" r="8"/><circle cx="170" cy="122" r="8"/>
+              </g>
+              <g fill="#ff9fb6">
+                <circle cx="100" cy="140" r="3"/><circle cx="126" cy="144" r="3"/><circle cx="158" cy="140" r="3"/>
+              </g>
+
+              <!-- 蜡烛 1 -->
+              <g class="candle">
+                <rect x="101" y="64" width="10" height="44" rx="5" fill="#ff9a86"/>
+                <rect x="101" y="73" width="10" height="6" fill="#fff2e0" opacity=".7"/>
+                <rect x="101" y="87" width="10" height="6" fill="#fff2e0" opacity=".7"/>
+                <g class="flame" style="animation-delay:-.2s">
+                  <circle class="flame-glow" cx="106" cy="50" r="16" fill="#ffd27d" opacity=".4"/>
+                  <path d="M106 42 C106 49 113 53 113 58 A7 7 0 0 1 99 58 C99 53 106 49 106 42 Z" fill="#ffb347"/>
+                  <path d="M106 50 C106 54 109 57 109 60 A3 3 0 0 1 103 60 C103 57 106 54 106 50 Z" fill="#fff3c4"/>
+                </g>
+                <g class="smoke"><circle cx="106" cy="46" r="4" fill="#fff" opacity=".75"/></g>
+              </g>
+
+              <!-- 蜡烛 2 -->
+              <g class="candle">
+                <rect x="125" y="64" width="10" height="44" rx="5" fill="#ffb3c7"/>
+                <rect x="125" y="73" width="10" height="6" fill="#fff2e0" opacity=".7"/>
+                <rect x="125" y="87" width="10" height="6" fill="#fff2e0" opacity=".7"/>
+                <g class="flame" style="animation-delay:-.6s">
+                  <circle class="flame-glow" cx="130" cy="50" r="16" fill="#ffd27d" opacity=".4"/>
+                  <path d="M130 42 C130 49 137 53 137 58 A7 7 0 0 1 123 58 C123 53 130 49 130 42 Z" fill="#ffb347"/>
+                  <path d="M130 50 C130 54 133 57 133 60 A3 3 0 0 1 127 60 C127 57 130 54 130 50 Z" fill="#fff3c4"/>
+                </g>
+                <g class="smoke"><circle cx="130" cy="46" r="4" fill="#fff" opacity=".75"/></g>
+              </g>
+
+              <!-- 蜡烛 3 -->
+              <g class="candle">
+                <rect x="149" y="64" width="10" height="44" rx="5" fill="#ffd27d"/>
+                <rect x="149" y="73" width="10" height="6" fill="#fff2e0" opacity=".7"/>
+                <rect x="149" y="87" width="10" height="6" fill="#fff2e0" opacity=".7"/>
+                <g class="flame" style="animation-delay:-.4s">
+                  <circle class="flame-glow" cx="154" cy="50" r="16" fill="#ffd27d" opacity=".4"/>
+                  <path d="M154 42 C154 49 161 53 161 58 A7 7 0 0 1 147 58 C147 53 154 49 154 42 Z" fill="#ffb347"/>
+                  <path d="M154 50 C154 54 157 57 157 60 A3 3 0 0 1 151 60 C151 57 154 54 154 50 Z" fill="#fff3c4"/>
+                </g>
+                <g class="smoke"><circle cx="154" cy="46" r="4" fill="#fff" opacity=".75"/></g>
+              </g>
+            </svg>
+          </div>
+          <p class="cake-hint" id="cake-hint">点一下蜡烛，许个愿吧</p>
+        </div>
+
+        <h2 class="finale-title" id="finale-title">婷，生日快乐</h2>
+        <p class="finale-sign" id="finale-sign">— 爱你的我</p>
+      </div>
+    </section>
+  </main>
+
+  <audio id="bgm" loop preload="auto"></audio>
+
+  <script src="js/content.js"></script>
+  <script src="js/landmarks.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
