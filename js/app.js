@@ -18,6 +18,24 @@
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
 
+  /* data: URI → Blob URL：内嵌媒体在 iOS Safari 上更稳（可播放 / 可反复加载） */
+  function mediaUrl(src) {
+    if (typeof src !== "string" || src.indexOf("data:") !== 0) return src;
+    try {
+      var comma = src.indexOf(",");
+      if (comma < 0) return src;
+      var meta = src.slice(5, comma);
+      var isBase64 = /;base64/i.test(meta);
+      var type = meta.replace(/;base64/i, "").split(";")[0] || "application/octet-stream";
+      var raw = isBase64 ? atob(src.slice(comma + 1)) : decodeURIComponent(src.slice(comma + 1));
+      var bytes = new Uint8Array(raw.length);
+      for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i) & 0xff;
+      return URL.createObjectURL(new Blob([bytes], { type: type }));
+    } catch (e) {
+      return src;
+    }
+  }
+
   /* ============================================================
      打字机
      el 用 textContent 逐字追加；换行交给 CSS white-space: pre-line。
@@ -507,7 +525,7 @@
       ui(false);
     });
 
-    audio.src = cfg.music;
+    audio.src = mediaUrl(cfg.music);
 
     function play() {
       if (!ready) return Promise.resolve(false);
@@ -639,7 +657,7 @@
       if (fallback) fallback.hidden = false;
       if (frame) frame.classList.remove("has-photo");
     });
-    img.src = cfg.photo;
+    img.src = mediaUrl(cfg.photo);
   }
 
   /* ============================================================
